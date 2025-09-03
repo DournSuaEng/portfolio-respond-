@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f9;
+        color: #333;
+    }
+
+    header {
+        background: #2c3e50;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 20px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    input[type="file"] {
+        padding: 6px;
+    }
+
+    button {
+        background: #2c3e50;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        width: 100%;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #34495e;
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 600px) {
+        header {
+            font-size: 18px;
+        }
+        h2 {
+            font-size: 18px;
+        }
+    }
+
+    /* ✅ Preview Data */
+    .preview {
+        margin-top: 10px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+</style>
+</head>
+<body>
+<header>Admin Dashboard - Add Data</header>
+
+<div class="container">
+    <!-- ✅ About -->
+    <div class="card">
+        <h2>Add About</h2>
+        <input type="text" id="aboutName" placeholder="Your Name">
+        <input type="text" id="aboutTitle" placeholder="Your Title">
+        <textarea id="aboutDesc" placeholder="Write about yourself"></textarea>
+        <input type="file" id="aboutImage">
+        <button onclick="addAbout()">Save About</button>
+        <div class="preview" id="aboutPreview"></div>
+    </div>
+
+    <!-- ✅ Experience -->
+    <div class="card">
+        <h2>Add Experience</h2>
+        <input type="text" id="expCompany" placeholder="Company Name">
+        <input type="text" id="expPosition" placeholder="Position">
+        <input type="text" id="expYears" placeholder="Years (e.g. 2021 - Present)">
+        <textarea id="expDesc" placeholder="Job Description"></textarea>
+        <button onclick="addExperience()">Save Experience</button>
+        <div class="preview" id="expPreview"></div>
+    </div>
+
+    <!-- ✅ Education -->
+    <div class="card">
+        <h2>Add Education</h2>
+        <input type="text" id="eduDegree" placeholder="Degree">
+        <input type="text" id="eduSchool" placeholder="School Name">
+        <input type="text" id="eduYears" placeholder="Years (e.g. 2016 - 2020)">
+        <textarea id="eduDesc" placeholder="Description"></textarea>
+        <button onclick="addEducation()">Save Education</button>
+        <div class="preview" id="eduPreview"></div>
+    </div>
+
+    <!-- ✅ Projects -->
+    <div class="card">
+        <h2>Add Project</h2>
+        <input type="text" id="projTitle" placeholder="Project Title">
+        <textarea id="projDesc" placeholder="Project Description"></textarea>
+        <input type="file" id="projImage">
+        <button onclick="addProject()">Save Project</button>
+        <div class="preview" id="projPreview"></div>
+    </div>
+</div>
+
+<script>
+function addAbout() {
+    const name = document.getElementById('aboutName').value;
+    const title = document.getElementById('aboutTitle').value;
+    const desc = document.getElementById('aboutDesc').value;
+    document.getElementById('aboutPreview').innerHTML = 
+        `<strong>Name:</strong> ${name}<br><strong>Title:</strong> ${title}<br><strong>About:</strong> ${desc}`;
+}
+
+function addExperience() {
+    const company = document.getElementById('expCompany').value;
+    const position = document.getElementById('expPosition').value;
+    const years = document.getElementById('expYears').value;
+    const desc = document.getElementById('expDesc').value;
+    document.getElementById('expPreview').innerHTML =
+        `<strong>Company:</strong> ${company}<br><strong>Position:</strong> ${position}<br><strong>Years:</strong> ${years}<br><strong>Description:</strong> ${desc}`;
+}
+
+function addEducation() {
+    const degree = document.getElementById('eduDegree').value;
+    const school = document.getElementById('eduSchool').value;
+    const years = document.getElementById('eduYears').value;
+    const desc = document.getElementById('eduDesc').value;
+    document.getElementById('eduPreview').innerHTML =
+        `<strong>Degree:</strong> ${degree}<br><strong>School:</strong> ${school}<br><strong>Years:</strong> ${years}<br><strong>Description:</strong> ${desc}`;
+}
+
+function addProject() {
+    const title = document.getElementById('projTitle').value;
+    const desc = document.getElementById('projDesc').value;
+    document.getElementById('projPreview').innerHTML =
+        `<strong>Project:</strong> ${title}<br><strong>Description:</strong> ${desc}`;
+}
+</script>
+</body>
+</html>
